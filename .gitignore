@@ -1,0 +1,28 @@
+## Build & Binary Outputs
+[Bb]in/
+[Oo]bj/
+out/
+build/
+.vs/
+.vscode/
+.idea/
+*.user
+*.userosscache
+*.sln.docstates
+
+## Packages
+*.nupkg
+*.snupkg
+**/packages/
+!**/packages/build/
+
+## EF Core & Database
+*.mdf
+*.ldf
+*.sqlite
+*.sqlite-journal
+
+## OS & Logs
+*.log
+.DS_Store
+Thumbs.db

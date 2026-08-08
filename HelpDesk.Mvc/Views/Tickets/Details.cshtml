@@ -1,0 +1,98 @@
+@model HelpDesk.Mvc.Models.TicketViewModel
+
+@{
+    ViewData["Title"] = $"Ticket #{Model.Id} - Details";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-9">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-action="Index" class="text-decoration-none">Dashboard</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Ticket #@Model.Id</li>
+            </ol>
+        </nav>
+
+        <div class="card card-custom overflow-hidden mb-4">
+            <div class="card-header bg-dark text-white p-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                    <span class="badge bg-secondary text-light mb-2">Ticket ID #@Model.Id</span>
+                    <h3 class="fw-bold mb-0 text-white">@Model.Title</h3>
+                </div>
+                <div class="d-flex gap-2">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning fw-medium">
+                        <i class="bi bi-pencil me-1"></i> Edit
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-light fw-medium">
+                        <i class="bi bi-trash me-1"></i> Delete
+                    </a>
+                </div>
+            </div>
+            <div class="card-body p-4 bg-white">
+                <div class="row g-3 mb-4 p-3 bg-light rounded-3 border">
+                    <div class="col-6 col-md-3">
+                        <small class="text-muted d-block fw-semibold text-uppercase">Priority</small>
+                        @switch (Model.Priority)
+                        {
+                            case HelpDesk.Mvc.Models.TicketPriority.Low:
+                                <span class="badge badge-priority-low fs-6 px-3 py-1 rounded-pill mt-1">Low</span>
+                                break;
+                            case HelpDesk.Mvc.Models.TicketPriority.Medium:
+                                <span class="badge badge-priority-medium fs-6 px-3 py-1 rounded-pill mt-1">Medium</span>
+                                break;
+                            case HelpDesk.Mvc.Models.TicketPriority.High:
+                                <span class="badge badge-priority-high fs-6 px-3 py-1 rounded-pill mt-1">High</span>
+                                break;
+                            case HelpDesk.Mvc.Models.TicketPriority.Critical:
+                                <span class="badge badge-priority-critical fs-6 px-3 py-1 rounded-pill mt-1">Critical</span>
+                                break;
+                        }
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <small class="text-muted d-block fw-semibold text-uppercase">Status</small>
+                        @switch (Model.Status)
+                        {
+                            case HelpDesk.Mvc.Models.TicketStatus.Open:
+                                <span class="badge badge-status-open fs-6 px-3 py-1 rounded-pill mt-1"><i class="bi bi-record-circle me-1"></i>Open</span>
+                                break;
+                            case HelpDesk.Mvc.Models.TicketStatus.InProgress:
+                                <span class="badge badge-status-inprogress fs-6 px-3 py-1 rounded-pill mt-1"><i class="bi bi-play-circle me-1"></i>In Progress</span>
+                                break;
+                            case HelpDesk.Mvc.Models.TicketStatus.Resolved:
+                                <span class="badge badge-status-resolved fs-6 px-3 py-1 rounded-pill mt-1"><i class="bi bi-check-circle me-1"></i>Resolved</span>
+                                break;
+                            case HelpDesk.Mvc.Models.TicketStatus.Closed:
+                                <span class="badge badge-status-closed fs-6 px-3 py-1 rounded-pill mt-1"><i class="bi bi-x-circle me-1"></i>Closed</span>
+                                break;
+                        }
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <small class="text-muted d-block fw-semibold text-uppercase">Raised By</small>
+                        <span class="fw-bold text-dark fs-6 mt-1 d-block">
+                            <i class="bi bi-person-fill text-primary me-1"></i>@Model.RaisedBy
+                        </span>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <small class="text-muted d-block fw-semibold text-uppercase">Created Date</small>
+                        <span class="text-dark fs-6 mt-1 d-block">
+                            <i class="bi bi-calendar-event text-secondary me-1"></i>@Model.CreatedDate.ToString("MMM dd, yyyy HH:mm")
+                        </span>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h5 class="fw-bold text-dark mb-3"><i class="bi bi-text-paragraph text-primary me-2"></i>Description</h5>
+                    <div class="p-3 bg-light rounded-3 border text-secondary leading-relaxed fs-6" style="white-space: pre-line;">
+                        @Model.Description
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                    <a asp-action="Index" class="btn btn-outline-secondary px-4 fw-medium">
+                        <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
